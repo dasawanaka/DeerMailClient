@@ -1,10 +1,8 @@
 package com.deer.bit.studio.mail.client;
 
 import com.deer.bit.studio.mail.client.view.splash.screen.SplashScreen;
-import com.deer.bit.studio.mail.client.view.userInterface.LoginForm;
-import com.deer.bit.studio.mail.client.view.userInterface.MailBox;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import com.deer.bit.studio.mail.client.view.userInterface.start.LoginForm;
+import com.deer.bit.studio.mail.client.view.userInterface.app.Application;
 
 /**
  *
@@ -23,20 +21,12 @@ public class main {
       Thread.sleep(5);
       splashScreen.setProgressValue(i);
     }
-    MailBox mailBox = new MailBox();
+    Application mailBox = new Application();
     mailBox.setVisible(false);
     LoginForm loginForm = new LoginForm(mailBox);
     splashScreen.setVisible(false);
     loginForm.setVisible(true);
     
-
-    /*
-    System.out.println(loginForm.getEmail());
-    System.out.println(loginForm.getHaslo());
-    
-    loginForm.setVisible(false);
-    
-    System.exit(0);*/
   }
 
 }

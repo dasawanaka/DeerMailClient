@@ -1,26 +1,76 @@
-package com.deer.bit.studio.mail.client.view.userInterface;
+package com.deer.bit.studio.mail.client.view.userInterface.app;
 
+import com.deer.bit.studio.mail.client.storage.Message;
+import com.deer.bit.studio.mail.client.view.userInterface.app.display.message.ReceivedRenderer;
 import com.deer.bit.studio.mail.client.vocabulary.GuiColor;
 import java.awt.Component;
+import java.awt.Container;
+import java.awt.Insets;
 import java.awt.Point;
+import java.awt.Rectangle;
+import java.util.List;
+import javax.swing.DefaultListModel;
+import javax.swing.JScrollPane;
+import javax.swing.ScrollPaneLayout;
 
 /**
  *
  * @author Michał Daniel (michal.mateusz.daniel@gmail.com)
  */
-public class MailBox extends javax.swing.JFrame {
+public class Application extends javax.swing.JFrame {
 
   private Point initialClick;
+  private List<Message> receivedMessages;
+  private List<Message> sentMessages;
+  private List<Message> archiveMessages;
 
+  
   /**
    * Creates new form login
    */
   private String email;
+  private String nickname;
   private String password;
 
-  public MailBox() {
+  public Application() {
     initComponents();
     setActiveMenuItem(jpbOdebrane);
+
+    //custom scrollbar ui :) 
+    jspMails.setComponentZOrder(jspMails.getVerticalScrollBar(), 0);
+    jspMails.setComponentZOrder(jspMails.getViewport(), 1);
+    jspMails.getVerticalScrollBar().setOpaque(false);
+    jspMails.setLayout(new ScrollPaneLayout() {
+      @Override
+      public void layoutContainer(Container parent) {
+        JScrollPane scrollPane = (JScrollPane) parent;
+
+        Rectangle availR = scrollPane.getBounds();
+        availR.x = availR.y = 0;
+
+        Insets parentInsets = parent.getInsets();
+        availR.x = parentInsets.left;
+        availR.y = parentInsets.top;
+        availR.width -= parentInsets.left + parentInsets.right;
+        availR.height -= parentInsets.top + parentInsets.bottom;
+
+        Rectangle vsbR = new Rectangle();
+        vsbR.width = 12;
+        vsbR.height = availR.height;
+        vsbR.x = availR.x + availR.width - vsbR.width;
+        vsbR.y = availR.y;
+
+        if (viewport != null) {
+          viewport.setBounds(availR);
+        }
+        if (vsb != null) {
+          vsb.setVisible(true);
+          vsb.setBounds(vsbR);
+        }
+      }
+    });
+     jspMails.getVerticalScrollBar().setUI(new ScrollBarUI());
+    
   }
 
   /**
@@ -46,8 +96,9 @@ public class MailBox extends javax.swing.JFrame {
     jLabel2 = new javax.swing.JLabel();
     jpContent = new javax.swing.JPanel();
     jpMailList = new javax.swing.JPanel();
-    jScrollPane1 = new javax.swing.JScrollPane();
-    jlMailList = new javax.swing.JList<>();
+    jspMails = new javax.swing.JScrollPane();
+    jMailList = new javax.swing.JList<>();
+    jPanel2 = new javax.swing.JPanel();
     jpNowaWiadomosc = new javax.swing.JPanel();
     jpbWyslij = new javax.swing.JPanel();
     jLabel6 = new javax.swing.JLabel();
@@ -71,14 +122,14 @@ public class MailBox extends javax.swing.JFrame {
     jLabel9 = new javax.swing.JLabel();
     jpWyloguj = new javax.swing.JPanel();
     jLabel10 = new javax.swing.JLabel();
-    jPanel2 = new javax.swing.JPanel();
+    jpbHelp = new javax.swing.JPanel();
     jLabel16 = new javax.swing.JLabel();
 
     setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
     setBackground(new java.awt.Color(255, 0, 0));
     setMinimumSize(new java.awt.Dimension(800, 400));
     setUndecorated(true);
-    setPreferredSize(new java.awt.Dimension(830, 535));
+    setPreferredSize(new java.awt.Dimension(830, 540));
     setResizable(false);
     addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
       public void mouseDragged(java.awt.event.MouseEvent evt) {
@@ -95,6 +146,7 @@ public class MailBox extends javax.swing.JFrame {
     jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
     jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+    jPanel3.setPreferredSize(new java.awt.Dimension(815, 658));
 
     jpLeftSide.setBackground(GuiColor.LEFT_SIDE_COLOR);
 
@@ -277,32 +329,52 @@ public class MailBox extends javax.swing.JFrame {
 
     jpMailList.setBackground(new java.awt.Color(255, 255, 255));
 
-    jlMailList.setModel(new javax.swing.AbstractListModel<String>() {
-      String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
-      public int getSize() { return strings.length; }
-      public String getElementAt(int i) { return strings[i]; }
+    jspMails.setBorder(null);
+    jspMails.setToolTipText("");
+    jspMails.setAutoscrolls(true);
+    jspMails.setDoubleBuffered(true);
+
+    jMailList.addListSelectionListener(new javax.swing.event.ListSelectionListener() {
+      public void valueChanged(javax.swing.event.ListSelectionEvent evt) {
+        jMailListValueChanged(evt);
+      }
     });
-    jScrollPane1.setViewportView(jlMailList);
+    jspMails.setViewportView(jMailList);
+
+    jPanel2.setBackground(GuiColor.BUTTON_BASIC_COLOR);
+
+    javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+    jPanel2.setLayout(jPanel2Layout);
+    jPanel2Layout.setHorizontalGroup(
+      jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+      .addGap(0, 64, Short.MAX_VALUE)
+    );
+    jPanel2Layout.setVerticalGroup(
+      jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+      .addGap(0, 64, Short.MAX_VALUE)
+    );
 
     javax.swing.GroupLayout jpMailListLayout = new javax.swing.GroupLayout(jpMailList);
     jpMailList.setLayout(jpMailListLayout);
     jpMailListLayout.setHorizontalGroup(
       jpMailListLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-      .addGap(0, 614, Short.MAX_VALUE)
-      .addGroup(jpMailListLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addGroup(jpMailListLayout.createSequentialGroup()
-          .addContainerGap()
-          .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 602, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+      .addGroup(jpMailListLayout.createSequentialGroup()
+        .addContainerGap()
+        .addGroup(jpMailListLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+          .addGroup(jpMailListLayout.createSequentialGroup()
+            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGap(0, 0, Short.MAX_VALUE))
+          .addComponent(jspMails, javax.swing.GroupLayout.DEFAULT_SIZE, 601, Short.MAX_VALUE))
+        .addContainerGap())
     );
     jpMailListLayout.setVerticalGroup(
       jpMailListLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-      .addGap(0, 558, Short.MAX_VALUE)
-      .addGroup(jpMailListLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addGroup(jpMailListLayout.createSequentialGroup()
-          .addContainerGap()
-          .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 510, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+      .addGroup(jpMailListLayout.createSequentialGroup()
+        .addContainerGap()
+        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+        .addGap(18, 18, 18)
+        .addComponent(jspMails, javax.swing.GroupLayout.PREFERRED_SIZE, 440, javax.swing.GroupLayout.PREFERRED_SIZE)
+        .addContainerGap(132, Short.MAX_VALUE))
     );
 
     jpContent.add(jpMailList, "card2");
@@ -323,7 +395,6 @@ public class MailBox extends javax.swing.JFrame {
     });
 
     jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/deer/bit/studio/mail/client/resources/miniSendv2.png"))); // NOI18N
-    jLabel6.setToolTipText("");
 
     javax.swing.GroupLayout jpbWyslijLayout = new javax.swing.GroupLayout(jpbWyslij);
     jpbWyslij.setLayout(jpbWyslijLayout);
@@ -409,7 +480,7 @@ public class MailBox extends javax.swing.JFrame {
           .addComponent(jpbWyslij, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
         .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 419, javax.swing.GroupLayout.PREFERRED_SIZE)
-        .addContainerGap(18, Short.MAX_VALUE))
+        .addContainerGap(120, Short.MAX_VALUE))
     );
 
     jpContent.add(jpNowaWiadomosc, "card2");
@@ -433,7 +504,7 @@ public class MailBox extends javax.swing.JFrame {
       .addGroup(jpWyslaneLayout.createSequentialGroup()
         .addContainerGap()
         .addComponent(jLabel14)
-        .addContainerGap(536, Short.MAX_VALUE))
+        .addContainerGap(638, Short.MAX_VALUE))
     );
 
     jpContent.add(jpWyslane, "card4");
@@ -457,7 +528,7 @@ public class MailBox extends javax.swing.JFrame {
       .addGroup(jpArchiwumLayout.createSequentialGroup()
         .addContainerGap()
         .addComponent(jLabel15)
-        .addContainerGap(536, Short.MAX_VALUE))
+        .addContainerGap(638, Short.MAX_VALUE))
     );
 
     jpContent.add(jpArchiwum, "card5");
@@ -590,33 +661,33 @@ public class MailBox extends javax.swing.JFrame {
         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
     );
 
-    jPanel2.setBackground(GuiColor.BUTTON_BASIC_COLOR);
-    jPanel2.setPreferredSize(new java.awt.Dimension(57, 42));
-    jPanel2.addMouseListener(new java.awt.event.MouseAdapter() {
+    jpbHelp.setBackground(GuiColor.BUTTON_BASIC_COLOR);
+    jpbHelp.setPreferredSize(new java.awt.Dimension(57, 42));
+    jpbHelp.addMouseListener(new java.awt.event.MouseAdapter() {
       public void mouseClicked(java.awt.event.MouseEvent evt) {
-        jPanel2MouseClicked(evt);
+        jpbHelpMouseClicked(evt);
       }
       public void mousePressed(java.awt.event.MouseEvent evt) {
-        jPanel2MousePressed(evt);
+        jpbHelpMousePressed(evt);
       }
       public void mouseReleased(java.awt.event.MouseEvent evt) {
-        jPanel2MouseReleased(evt);
+        jpbHelpMouseReleased(evt);
       }
     });
 
     jLabel16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/deer/bit/studio/mail/client/resources/helpIcon.png"))); // NOI18N
 
-    javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-    jPanel2.setLayout(jPanel2Layout);
-    jPanel2Layout.setHorizontalGroup(
-      jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-      .addGroup(jPanel2Layout.createSequentialGroup()
+    javax.swing.GroupLayout jpbHelpLayout = new javax.swing.GroupLayout(jpbHelp);
+    jpbHelp.setLayout(jpbHelpLayout);
+    jpbHelpLayout.setHorizontalGroup(
+      jpbHelpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+      .addGroup(jpbHelpLayout.createSequentialGroup()
         .addContainerGap()
         .addComponent(jLabel16)
         .addContainerGap(124, Short.MAX_VALUE))
     );
-    jPanel2Layout.setVerticalGroup(
-      jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+    jpbHelpLayout.setVerticalGroup(
+      jpbHelpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
       .addComponent(jLabel16, javax.swing.GroupLayout.DEFAULT_SIZE, 42, Short.MAX_VALUE)
     );
 
@@ -636,8 +707,8 @@ public class MailBox extends javax.swing.JFrame {
           .addComponent(jpbUstawienia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
           .addComponent(jpWyloguj, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
           .addComponent(jpZamknij, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-          .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
-        .addGap(0, 394, Short.MAX_VALUE))
+          .addComponent(jpbHelp, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
+        .addGap(0, 0, Short.MAX_VALUE))
     );
     jPanel3Layout.setVerticalGroup(
       jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -651,7 +722,7 @@ public class MailBox extends javax.swing.JFrame {
         .addGap(18, 18, 18)
         .addComponent(jpbUstawienia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         .addGap(18, 18, 18)
-        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+        .addComponent(jpbHelp, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         .addGap(18, 18, 18)
         .addComponent(jpWyloguj, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -662,7 +733,7 @@ public class MailBox extends javax.swing.JFrame {
         .addGap(0, 0, Short.MAX_VALUE))
     );
 
-    jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, 600));
+    jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 830, -1));
 
     getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 850, 600));
 
@@ -816,17 +887,21 @@ public class MailBox extends javax.swing.JFrame {
     // TODO add your handling code here:
   }//GEN-LAST:event_jpWylogujMouseClicked
 
-  private void jPanel2MousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel2MousePressed
+  private void jpbHelpMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jpbHelpMousePressed
     setPressedColor(evt.getComponent());
-  }//GEN-LAST:event_jPanel2MousePressed
+  }//GEN-LAST:event_jpbHelpMousePressed
 
-  private void jPanel2MouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel2MouseReleased
+  private void jpbHelpMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jpbHelpMouseReleased
     setReleasedColor(evt.getComponent());
-  }//GEN-LAST:event_jPanel2MouseReleased
+  }//GEN-LAST:event_jpbHelpMouseReleased
 
-  private void jPanel2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel2MouseClicked
+  private void jpbHelpMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jpbHelpMouseClicked
     // TODO add your handling code here:
-  }//GEN-LAST:event_jPanel2MouseClicked
+  }//GEN-LAST:event_jpbHelpMouseClicked
+
+  private void jMailListValueChanged(javax.swing.event.ListSelectionEvent evt) {//GEN-FIRST:event_jMailListValueChanged
+    
+  }//GEN-LAST:event_jMailListValueChanged
 
   /**
    * @param args the command line arguments
@@ -841,20 +916,21 @@ public class MailBox extends javax.swing.JFrame {
         }
       }
     } catch (ClassNotFoundException ex) {
-      java.util.logging.Logger.getLogger(MailBox.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+      java.util.logging.Logger.getLogger(Application.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
     } catch (InstantiationException ex) {
-      java.util.logging.Logger.getLogger(MailBox.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+      java.util.logging.Logger.getLogger(Application.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
     } catch (IllegalAccessException ex) {
-      java.util.logging.Logger.getLogger(MailBox.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+      java.util.logging.Logger.getLogger(Application.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
     } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-      java.util.logging.Logger.getLogger(MailBox.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+      java.util.logging.Logger.getLogger(Application.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
     }
+    //</editor-fold>
     //</editor-fold>
 
     /* Create and display the form */
     java.awt.EventQueue.invokeLater(new Runnable() {
       public void run() {
-        new MailBox().setVisible(true);
+        new Application().setVisible(true);
       }
     });
   }
@@ -876,12 +952,11 @@ public class MailBox extends javax.swing.JFrame {
   private javax.swing.JLabel jLabel7;
   private javax.swing.JLabel jLabel8;
   private javax.swing.JLabel jLabel9;
+  private javax.swing.JList<Message> jMailList;
   private javax.swing.JPanel jPanel1;
   private javax.swing.JPanel jPanel2;
   private javax.swing.JPanel jPanel3;
-  private javax.swing.JScrollPane jScrollPane1;
   private javax.swing.JScrollPane jScrollPane2;
-  private javax.swing.JList<String> jlMailList;
   private javax.swing.JPanel jpArchiwum;
   private javax.swing.JPanel jpContent;
   private javax.swing.JPanel jpLeftSide;
@@ -891,6 +966,7 @@ public class MailBox extends javax.swing.JFrame {
   private javax.swing.JPanel jpWyslane;
   private javax.swing.JPanel jpZamknij;
   private javax.swing.JPanel jpbArchiwum;
+  private javax.swing.JPanel jpbHelp;
   private javax.swing.JPanel jpbKsiazkaAdresowa;
   private javax.swing.JPanel jpbNowa;
   private javax.swing.JPanel jpbOdebrane;
@@ -898,6 +974,7 @@ public class MailBox extends javax.swing.JFrame {
   private javax.swing.JPanel jpbUstawienia;
   private javax.swing.JPanel jpbWyslane;
   private javax.swing.JPanel jpbWyslij;
+  private javax.swing.JScrollPane jspMails;
   private javax.swing.JTextField jtAdressDo;
   private javax.swing.JTextField jtAressDw;
   private javax.swing.JTextField jtTemat;
@@ -954,4 +1031,53 @@ public class MailBox extends javax.swing.JFrame {
 
     setActiveMenuItem(activeItem);
   }
+
+  public List<Message> getReceivedMessages() {
+    return receivedMessages;
+  }
+
+  public void setReceivedMessages(List<Message> receivedMessages) {
+    this.receivedMessages = receivedMessages;
+    refreshReceived();
+  }
+  
+  public List<Message> getSentMessages() {
+    return sentMessages;
+  }
+
+  public void setSentMessages(List<Message> sentMessages) {
+    this.sentMessages = sentMessages;
+    
+  }
+
+  public List<Message> getArchiveMessages() {
+    return archiveMessages;
+  }
+
+  public void setArchiveMessages(List<Message> archiveMessages) {
+    this.archiveMessages = archiveMessages;
+  }
+
+  public String getNickname() {
+    return nickname;
+  }
+
+  public void setNickname(String nickname) {
+    this.nickname = nickname;
+  }
+  
+  private void refreshReceived(){
+    DefaultListModel<Message> listModel = new DefaultListModel<>();
+    if(receivedMessages!=null){
+      if(!receivedMessages.isEmpty()){
+        for (Message receivedMessage : receivedMessages) {
+          listModel.addElement(receivedMessage);
+        }
+        jMailList.setModel(listModel);
+        jMailList.setCellRenderer(new ReceivedRenderer());
+      }
+    } 
+    
+  }
+  
 }
