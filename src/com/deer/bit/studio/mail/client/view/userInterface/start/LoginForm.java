@@ -343,7 +343,9 @@ public class LoginForm extends javax.swing.JFrame {
   }//GEN-LAST:event_jpZalogujMouseReleased
 
   private void jpZalogujMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jpZalogujMouseClicked
-    List<Message> demoList = null; //validate data
+    List<Message> demoList = null; 
+    //validate and connect
+    //
     if (getEmail().equals("demo@example.com") && getHaslo().equals("demo")) {
       //demo data created
       demoList = new ArrayList<>();
@@ -366,7 +368,7 @@ public class LoginForm extends javax.swing.JFrame {
 
     //send data
     mailBox.setEmail(getEmail());
-    mailBox.setPassword(getHaslo());
+    //mailBox.setPassword(getHaslo());
     //mailBox.setInitialClick(initialClick);
     mailBox.setReceivedMessages(demoList);
     this.setVisible(false);

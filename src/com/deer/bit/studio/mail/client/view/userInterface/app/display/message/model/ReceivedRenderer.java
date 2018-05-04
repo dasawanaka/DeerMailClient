@@ -1,4 +1,4 @@
-package com.deer.bit.studio.mail.client.view.userInterface.app.display.message;
+package com.deer.bit.studio.mail.client.view.userInterface.app.display.message.model;
 
 import com.deer.bit.studio.mail.client.storage.Message;
 import com.deer.bit.studio.mail.client.vocabulary.GuiColor;
@@ -55,8 +55,7 @@ public class ReceivedRenderer extends javax.swing.JPanel implements ListCellRend
         .addGap(36, 36, 36)
         .addComponent(jlSubject, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE)
         .addGap(31, 31, 31)
-        .addComponent(jlData)
-        .addContainerGap())
+        .addComponent(jlData, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE))
     );
     jpPanelLayout.setVerticalGroup(
       jpPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -77,7 +76,9 @@ public class ReceivedRenderer extends javax.swing.JPanel implements ListCellRend
     this.setLayout(layout);
     layout.setHorizontalGroup(
       layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-      .addComponent(jpPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+      .addGroup(layout.createSequentialGroup()
+        .addComponent(jpPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
     );
     layout.setVerticalGroup(
       layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

@@ -22,6 +22,11 @@ public class Message {
   
   public Message() {
     attachments = null;
+    from = null;
+    to=null;
+    dw=null;
+    subject = "";
+    message = "";
   }
 
   public EmailAddress getFrom() {

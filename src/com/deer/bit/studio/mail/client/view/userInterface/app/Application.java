@@ -1,7 +1,8 @@
 package com.deer.bit.studio.mail.client.view.userInterface.app;
 
 import com.deer.bit.studio.mail.client.storage.Message;
-import com.deer.bit.studio.mail.client.view.userInterface.app.display.message.ReceivedRenderer;
+import com.deer.bit.studio.mail.client.view.userInterface.app.display.message.frame.MessageView;
+import com.deer.bit.studio.mail.client.view.userInterface.app.display.message.model.ReceivedRenderer;
 import com.deer.bit.studio.mail.client.vocabulary.GuiColor;
 import java.awt.Component;
 import java.awt.Container;
@@ -23,14 +24,10 @@ public class Application extends javax.swing.JFrame {
   private List<Message> receivedMessages;
   private List<Message> sentMessages;
   private List<Message> archiveMessages;
-
-  
-  /**
-   * Creates new form login
-   */
   private String email;
   private String nickname;
-  private String password;
+  //private String password;
+  private final MessageView messageView = new MessageView();
 
   public Application() {
     initComponents();
@@ -69,8 +66,8 @@ public class Application extends javax.swing.JFrame {
         }
       }
     });
-     jspMails.getVerticalScrollBar().setUI(new ScrollBarUI());
-    
+    jspMails.getVerticalScrollBar().setUI(new MyScrollBarUI());
+
   }
 
   /**
@@ -329,11 +326,18 @@ public class Application extends javax.swing.JFrame {
 
     jpMailList.setBackground(new java.awt.Color(255, 255, 255));
 
+    jspMails.setBackground(new java.awt.Color(255, 255, 255));
     jspMails.setBorder(null);
     jspMails.setToolTipText("");
     jspMails.setAutoscrolls(true);
     jspMails.setDoubleBuffered(true);
 
+    jMailList.setBackground(new java.awt.Color(255, 255, 255));
+    jMailList.addMouseListener(new java.awt.event.MouseAdapter() {
+      public void mouseClicked(java.awt.event.MouseEvent evt) {
+        jMailListMouseClicked(evt);
+      }
+    });
     jMailList.addListSelectionListener(new javax.swing.event.ListSelectionListener() {
       public void valueChanged(javax.swing.event.ListSelectionEvent evt) {
         jMailListValueChanged(evt);
@@ -900,8 +904,14 @@ public class Application extends javax.swing.JFrame {
   }//GEN-LAST:event_jpbHelpMouseClicked
 
   private void jMailListValueChanged(javax.swing.event.ListSelectionEvent evt) {//GEN-FIRST:event_jMailListValueChanged
-    
   }//GEN-LAST:event_jMailListValueChanged
+
+  private void jMailListMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jMailListMouseClicked
+    if (evt.getClickCount() == 2) {
+      Message message = receivedMessages.get(jMailList.getSelectedIndex());
+      showMessage(message);
+    }
+  }//GEN-LAST:event_jMailListMouseClicked
 
   /**
    * @param args the command line arguments
@@ -989,14 +999,6 @@ public class Application extends javax.swing.JFrame {
     this.email = email;
   }
 
-  public String getPassword() {
-    return password;
-  }
-
-  public void setPassword(String password) {
-    this.password = password;
-  }
-
   public Point getInitialClick() {
     return initialClick;
   }
@@ -1040,14 +1042,14 @@ public class Application extends javax.swing.JFrame {
     this.receivedMessages = receivedMessages;
     refreshReceived();
   }
-  
+
   public List<Message> getSentMessages() {
     return sentMessages;
   }
 
   public void setSentMessages(List<Message> sentMessages) {
     this.sentMessages = sentMessages;
-    
+
   }
 
   public List<Message> getArchiveMessages() {
@@ -1065,19 +1067,43 @@ public class Application extends javax.swing.JFrame {
   public void setNickname(String nickname) {
     this.nickname = nickname;
   }
-  
-  private void refreshReceived(){
+
+  private void refreshReceived() {
     DefaultListModel<Message> listModel = new DefaultListModel<>();
-    if(receivedMessages!=null){
-      if(!receivedMessages.isEmpty()){
+    if (receivedMessages != null) {
+      if (!receivedMessages.isEmpty()) {
         for (Message receivedMessage : receivedMessages) {
           listModel.addElement(receivedMessage);
         }
         jMailList.setModel(listModel);
         jMailList.setCellRenderer(new ReceivedRenderer());
       }
-    } 
-    
+    }
+
   }
-  
+
+  private void showMessage(Message message){
+    messageView.setJtFrom(message.getFrom().asString());
+      try {
+        messageView.setJtTo(message.getTo().asString());
+      } catch (NullPointerException e) {
+        //nothing
+      }
+      try {
+        messageView.setJtDw(message.getDw().asString());
+      } catch (NullPointerException e) {
+        //nothing
+      }
+      try {
+        messageView.setJtSubject(message.getSubject());
+      } catch (NullPointerException e) {
+        //nothing
+      }
+      try {
+        messageView.setJtaMessageText(message.getMessage());
+      } catch (NullPointerException e) {
+        //nothing
+      }
+      messageView.setVisible(true);
+  }
 }
