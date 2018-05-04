@@ -34,6 +34,9 @@ public class EmailAddress {
   }
 
   public String asString() {
+    if(recipient == null || domain == null){
+      return null;
+    }
     return recipient + "@" + domain;
   }
 };

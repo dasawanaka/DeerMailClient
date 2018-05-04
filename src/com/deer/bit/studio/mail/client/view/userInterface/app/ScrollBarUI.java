@@ -16,7 +16,7 @@ import javax.swing.plaf.basic.BasicScrollBarUI;
  * @author www.java2s.com (http://www.java2s.com/Tutorials/Java/Swing_How_to/JScrollPane/Create_custom_JScrollBar_for_JScrollPane.htm)
  * @author Michał Daniel (michal.mateusz.daniel@gmail.com)
  */
-class ScrollBarUI extends BasicScrollBarUI {
+class MyScrollBarUI extends BasicScrollBarUI {
   private final Dimension d = new Dimension();
 
   @Override

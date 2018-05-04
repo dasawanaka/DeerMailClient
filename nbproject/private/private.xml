@@ -5,8 +5,8 @@
         <group>
             <file>file:/C:/Users/DELL/Documents/NetBeansProjects/DeerMailClient/src/com/deer/bit/studio/mail/client/view/userInterface/app/Application.java</file>
             <file>file:/C:/Users/DELL/Documents/NetBeansProjects/DeerMailClient/src/com/deer/bit/studio/mail/client/view/userInterface/start/LoginForm.java</file>
-            <file>file:/C:/Users/DELL/Documents/NetBeansProjects/DeerMailClient/src/com/deer/bit/studio/mail/client/vocabulary/GuiColor.java</file>
-            <file>file:/C:/Users/DELL/Documents/NetBeansProjects/DeerMailClient/src/com/deer/bit/studio/mail/client/view/userInterface/app/display/message/received/ReceivedRenderer.java</file>
+            <file>file:/C:/Users/DELL/Documents/NetBeansProjects/DeerMailClient/src/com/deer/bit/studio/mail/client/view/userInterface/app/display/message/frame/MessageView.java</file>
+            <file>file:/C:/Users/DELL/Documents/NetBeansProjects/DeerMailClient/src/com/deer/bit/studio/mail/client/view/userInterface/app/ScrollBarUI.java</file>
         </group>
     </open-files>
 </project-private>

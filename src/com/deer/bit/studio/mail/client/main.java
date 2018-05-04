@@ -26,6 +26,7 @@ public class main {
     LoginForm loginForm = new LoginForm(mailBox);
     splashScreen.setVisible(false);
     loginForm.setVisible(true);
+  
     
   }
 
