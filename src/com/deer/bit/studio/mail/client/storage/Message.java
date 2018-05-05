@@ -19,16 +19,22 @@ public class Message {
   private String message;
   private boolean read;
   private List<String> attachments;
-  
+
+  /**
+   * Konstruktoroo. <h1>tekst</h1>
+   */
   public Message() {
     attachments = null;
     from = null;
-    to=null;
-    dw=null;
+    to = null;
+    dw = null;
     subject = "";
     message = "";
   }
 
+  /**
+   * @return zwraca email adressata wiadomosci
+   */
   public EmailAddress getFrom() {
     return from;
   }
@@ -85,13 +91,15 @@ public class Message {
   public void setSubject(String subject) {
     this.subject = subject;
   }
-  public void addAttachment(String a){
-    if (attachments==null){
+
+  public void addAttachment(String a) {
+    if (attachments == null) {
       attachments = new ArrayList<>();
     }
     attachments.add(a);
   }
-  public List<String> getAttachments(){
+
+  public List<String> getAttachments() {
     return attachments;
   }
 }

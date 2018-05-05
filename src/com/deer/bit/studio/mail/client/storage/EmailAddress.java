@@ -1,7 +1,7 @@
 package com.deer.bit.studio.mail.client.storage;
 
 /**
- *
+ * @version 0.1
  * @author Michał Daniel (michal.mateusz.daniel@gmail.com)
  */
 public class EmailAddress {
@@ -9,6 +9,12 @@ public class EmailAddress {
   private String recipient; // eg 'michal.mateusz.daniel'  
   private String domain; // eg 'gmail.com'   
 
+  /**
+   * Konstruktor parametrowy klasy. W razie błędnej podstawowej walidacji zostanie rzucony wyjątek.
+   *
+   * @param recipient - pierwsza czesc maila
+   * @param domain - część po małpie w adresie
+   */
   public EmailAddress(String recipient, String domain) {
     if (isValidEmailAress(recipient, domain)) {
       this.recipient = recipient;
@@ -32,9 +38,12 @@ public class EmailAddress {
     }
     return result;
   }
-
+/**
+ * 
+ * @return zwraca mail  postaci rozpowszechniowej jako ciąg znaków string
+ */
   public String asString() {
-    if(recipient == null || domain == null){
+    if (recipient == null || domain == null) {
       return null;
     }
     return recipient + "@" + domain;
